@@ -1,169 +1,104 @@
-<div align="center">
+# Clevo Fan Control
 
-<img src="assets/fan-control.svg" width="128" height="128" alt="Fan Control Icon" />
+A desktop app and CLI for monitoring temperatures and controlling dual fans on Clevo and Acer laptops running Linux. Written in C and GTK4.
 
-# Clevo Fan Control for Linux
+![Clevo Fan Control running on Ubuntu](screenshot.png)
 
-**A fast, lightweight desktop app and command-line tool to monitor temperatures and control dual fans on Clevo & Acer laptops.**
+## What it does
 
-[![Linux](https://img.shields.io/badge/Linux-Wayland%20%26%20X11-brightgreen.svg?logo=linux&logoColor=white)](https://kernel.org)
-[![Ubuntu / Debian / Mint](https://img.shields.io/badge/Ubuntu%20%2F%20Debian%20%2F%20Mint-24.04%2B-orange.svg?logo=ubuntu&logoColor=white)](dist/)
-[![Fedora / RHEL / openSUSE](https://img.shields.io/badge/Fedora%20%2F%20RHEL%20%2F%20openSUSE-40%2B-blue.svg?logo=fedora&logoColor=white)](dist/)
-[![Arch Linux](https://img.shields.io/badge/Arch%20Linux-pkg.tar.zst-1793d1.svg?logo=archlinux&logoColor=white)](dist/)
-[![Native C + GTK4](https://img.shields.io/badge/App-Pure%20C%20%2B%20GTK4-4a86cf.svg)](fan-gui.c)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+Many Clevo-based laptops don't ship a fan control utility on Linux. This talks to the Embedded Controller (EC) directly so you can read CPU/GPU temperatures, duty percentage, and RPM, and set fan speeds from a GUI or the terminal.
 
-[Install](#-install) • [Features](#-highlights) • [Supported Laptops](#-will-it-work-on-my-laptop) • [Usage](#-controls--command-line) • [Secure Boot Note](#-why-does-it-say-secure-boot-active) • [Uninstall](#-uninstall) • [Under the Hood](#-under-the-hood)
+- Four modes: Auto (uses the curve), Max (100%), Quiet (0%), and Custom (manual sliders, linked or separate, plus a firmware reset button).
+- 4 arc gauges and a 60-second temperature graph.
+- Editable 6-point fan curve with Silent, Balanced, and Aggressive presets.
+- `fan-control json` output for Waybar, Polybar, or shell scripts.
 
-</div>
+Follows your system light or dark theme on GNOME, KDE, Cinnamon, XFCE, and Wayland compositors.
 
----
+## Hardware
 
-## What It Does
-
-Many laptops built on **Clevo** motherboards (like the **Acer Aspire 7**, **TUXEDO**, **Sager**, and **XMG** series) don't give you a built-in fan controller on Linux.
-
-This app gives you direct, safe control over both your CPU and GPU fans—with a **tiny native C + GTK4 interface** that opens instantly, matches your desktop theme automatically, and uses almost zero memory.
-
----
-
-## Preview
-
-<p align="center">
-  <img src="screenshot.png" alt="Clevo Fan Control running on Ubuntu with GNOME dock icon" width="820" />
-</p>
-
----
-
-## Highlights
-
-- **Tiny & Instant**: Built in **pure C + GTK4**—zero Python, zero PyQt, zero Electron, zero heavy runtime.
-- **Feels Native Everywhere**: Matches light and dark mode automatically on **GNOME (Ubuntu), KDE Plasma, Cinnamon (Linux Mint), XFCE, MATE, LXQt, Sway, and Hyprland** (Wayland & X11).
-- **4 Simple Modes**:
-  1. **Automatic** — Smart curve adjusts fans smoothly based on CPU & GPU temperature.
-  2. **Maximum** — Full 100% cooling for gaming, rendering, or heavy builds.
-  3. **Quiet** — Silent Zero-RPM mode (`0%`) for light browsing and reading.
-  4. **Custom** — Unlocks manual CPU & GPU sliders (linked or independent), quick presets, and a **Firmware Reset** button.
-- **Live Monitoring**: 4 vector arc gauges (CPU temp, GPU temp, CPU fan, GPU fan) plus a smooth 60-second temperature trend chart.
-- **Interactive Curve Editor**: Edit 6 `(Temperature °C → Fan %)` points with **Silent**, **Balanced**, and **Aggressive** presets.
-- **Scriptable CLI**: Output live JSON (`fan-control json`) for Waybar, Polybar, i3blocks, or custom scripts.
-- **Clean Removal**: Uninstalling closes the app, restores your laptop's factory firmware fan control, and removes every file cleanly.
-
----
-
-## Will It Work on My Laptop?
-
-- **Acer Aspire 7** series (e.g., A715-79G Clevo base) — **✅ Tested & verified** *(built and tested daily on this laptop)*
-- **Clevo / Uniwill / TUXEDO / Sager / XMG** laptops using standard EC registers (`0x62`/`0x66`, fan duty `0xCE`/`0xCF`, RPM `0xD0`–`0xD3`)
-
----
+Tested on an **Acer Aspire 7 (A715-79G)**. Other Clevo, Uniwill, TUXEDO, Sager, and XMG laptops using the standard EC registers (`0x62`/`0x66`, duty `0xCE`/`0xCF`, RPM `0xD0`-`0xD3`) should also work.
 
 ## Install
 
-### Option 1: Ready-to-Install Package (Easiest)
-
-| Your Linux Distro | Install Command |
-|---|---|
-| **Ubuntu / Debian / Pop!_OS / Linux Mint** | `sudo apt install ./dist/fan-control_2.0.0_amd64.deb` |
-| **Fedora / RHEL / CentOS** | `sudo dnf install ./dist/fan-control_2.0.0_x86_64.rpm` |
-| **openSUSE** | `sudo zypper install ./dist/fan-control_2.0.0_x86_64.rpm` |
-| **Arch Linux / Manjaro / EndeavourOS** | `sudo pacman -U ./dist/fan-control-2.0.0-1-x86_64.pkg.tar.zst` |
-| **Any Other Linux Distro** | `sudo ./install.sh` |
-
-> **Note:** On Ubuntu, double-clicking a `.deb` shows a standard "Potentially unsafe" / "Unknown publisher" notice because it's a local file outside the Snap Store. Installing with `sudo apt install` above works cleanly.
-
-### Option 2: Build From Source
+Download a package from the [Releases](https://github.com/shrey457/Clevo-Fan-Control/releases) page:
 
 ```bash
 # Ubuntu / Debian / Mint
-sudo apt install build-essential pkg-config libgtk-4-dev libcap2-bin
+sudo apt install ./fan-control_2.0.0_amd64.deb
 
-# Fedora / RHEL
-sudo dnf install gcc make pkgconf-pkg-config gtk4-devel libcap
+# Fedora / RHEL / openSUSE
+sudo dnf install ./fan-control_2.0.0_x86_64.rpm
 
-# Arch Linux / Manjaro
-sudo pacman -S gcc make pkgconf gtk4 libcap
+# Arch / Manjaro
+sudo pacman -U ./fan-control-2.0.0-1-x86_64.pkg.tar.zst
 ```
+
+On Ubuntu, double-clicking a local `.deb` triggers a warning about third-party packages. Installing with `sudo apt install` avoids it.
+
+### From source
+
+Install `gcc`, `make`, `pkg-config`, GTK4 dev headers (`libgtk-4-dev` / `gtk4-devel` / `gtk4`), and `libcap` tools (`libcap2-bin` / `libcap`), then:
 
 ```bash
-make all          # Compile ./fan-control and ./fan-gui
-sudo ./install.sh # Install + grant cap_sys_rawio permission
-./package.sh      # Rebuild .deb, .rpm, .pkg.tar.zst, and .tar.gz into dist/
+make all
+sudo ./install.sh
 ```
 
----
+To build the `.deb`, `.rpm`, Arch, and tarball packages:
 
-## Controls & Command Line
+```bash
+./package.sh
+```
 
-### In-App Shortcuts
+## Secure Boot
+
+When Secure Boot is on, Linux enables kernel lockdown and blocks raw EC port access (`0x62`/`0x66`), even as root. If the app shows a Secure Boot banner:
+
+1. Reboot and tap `F2` (or `Del`) to open BIOS.
+2. On Acer laptops, set a Supervisor Password under Security (Secure Boot stays hidden until one is set).
+3. Disable Secure Boot.
+4. Save (`F10`) and boot back into Linux.
+
+## Shortcuts
 
 | Key | Action |
-|---|---|
-| <kbd>1</kbd> | Automatic mode |
-| <kbd>2</kbd> | Maximum (100%) |
-| <kbd>3</kbd> | Quiet (0% Zero RPM) |
-| <kbd>4</kbd> | Custom manual mode |
-| <kbd>R</kbd> | Reset to factory EC firmware auto control |
-| <kbd>Esc</kbd> or <kbd>Ctrl</kbd> + <kbd>Q</kbd> | Close window |
+| :--- | :--- |
+| `1` / `2` / `3` / `4` | Auto / Max / Quiet / Custom mode |
+| `R` | Reset fans to firmware auto |
+| `Esc` / `Ctrl+Q` | Quit |
 
-### Command Line (`fan-control`)
+## CLI
 
 ```bash
-fan-control dump       # Print CPU/GPU temps, fan %, and RPM
-fan-control json       # Output JSON (great for Waybar / Polybar / scripts)
+fan-control dump       # CPU/GPU temps, duty %, and RPM
+fan-control json       # JSON output for bars and scripts
 fan-control set 60     # Set both fans to 60%
-fan-control set1 45    # Set CPU fan to 45%
-fan-control set2 75    # Set GPU fan to 75%
-fan-control reset      # Restore laptop's built-in firmware auto control
-fan-control auto       # Run standalone dynamic curve loop in terminal
+fan-control set1 45    # CPU fan only
+fan-control set2 75    # GPU fan only
+fan-control reset      # Hand control back to firmware auto
+fan-control auto       # Run the curve loop in a terminal
 ```
-
----
-
-## Why Does It Say "Secure Boot Active"?
-
-When **UEFI Secure Boot** is turned on, Linux enables **Kernel Lockdown**, which blocks raw hardware port access (`ioperm` to EC ports `0x62`/`0x66`)—even for `root`.
-
-**To unlock fan control (Acer / Clevo BIOS):**
-1. Reboot and tap **F2** (or **Del**) repeatedly to enter BIOS.
-2. Under **Security**, choose **Set Supervisor Password** *(Acer BIOS hides the Secure Boot toggle until a supervisor password is set)*.
-3. Under **Boot** (or **Security**), set **Secure Boot** to **Disabled**.
-4. Press **F10** to save and reboot into Linux.
-
-Once Secure Boot is disabled, Fan Control connects automatically and shows **`Connected`**.
-
----
 
 ## Uninstall
 
-Uninstalling closes the app, restores factory firmware automatic fan control, disables the optional systemd service (if created), and removes all installed files and icons:
+Uninstalling stops the app, restores firmware auto fan control, and removes all installed files.
 
 ```bash
-# Ubuntu / Debian / Mint
-sudo apt remove --purge fan-control
-
-# Fedora / openSUSE
-sudo dnf remove fan-control
-
-# Arch Linux / Manjaro
-sudo pacman -R fan-control
-
-# If installed with install.sh
-sudo ./uninstall.sh
+sudo apt purge fan-control     # Debian / Ubuntu / Mint
+sudo dnf remove fan-control    # Fedora / openSUSE
+sudo pacman -R fan-control     # Arch
+sudo ./uninstall.sh            # Source install
 ```
 
----
+## Notes on how it works
 
-## Under the Hood
-
-- **Least-Privilege Split Architecture**: Only the small `fan-control` CLI binary (`src/main.c`) holds `CAP_SYS_RAWIO` for direct Embedded Controller port I/O (`0x62`/`0x66`). The GTK4 GUI (`fan-gui.c`) runs completely unprivileged and invokes `fan-control` via shell-free `fork()`/`execv()`.
-- **Hardened Build**: Compiled with `-O2 -Wall -Wextra -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wl,-z,relro,-z,now`.
-- **Smooth Thermal Control**: Uses a 3-sample moving average of `max(CPU, GPU)`, temperature plausibility checks (fails safe to 100% on bad CPU readings), hysteresis ramp steps, and `35 ms` slider debouncing.
-- **Cross-DE Native UI**: Pure C + GTK4 with Cairo vector gauges/graphs, XDG Desktop Portal dark/light detection (`org.freedesktop.appearance` `color-scheme`) over D-Bus, reverse-DNS desktop ID (`io.github.shrey457.ClevoFanControl`), and validated AppStream MetaInfo XML.
-- **Fallback Sensors**: When EC access is unavailable (e.g., Secure Boot Lockdown), temperatures still display from Linux `thermal_zone`/`hwmon` (`coretemp`, `k10temp`, `amdgpu`, `i915`, `xe`) and `/usr/bin/nvidia-smi`.
-
----
+- Only the `fan-control` CLI binary (`src/main.c`) gets `CAP_SYS_RAWIO` for EC port access. The GUI (`fan-gui.c`) runs unprivileged and invokes it with `fork()`/`execv()`.
+- GPU temperature is read from the EC first and `hwmon` second. `nvidia-smi` is only used as a throttled fallback when the dedicated GPU isn't suspended.
+- GTK4 renders with Cairo (`GSK_RENDERER=cairo`) by default so it doesn't load Vulkan or wake the dedicated GPU. You can override it with the env var.
+- Auto mode uses a 3-sample moving average of `max(CPU, GPU)`, hysteresis ramp steps, and fails safe to 100% if the CPU sensor reading looks bogus.
+- Compiled with `-O2 -Wall -Wextra -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wl,-z,relro,-z,now`.
 
 ## License
 
-Licensed under the **GNU General Public License v3.0** ([LICENSE](LICENSE)).
+[GPL-3.0](LICENSE)
