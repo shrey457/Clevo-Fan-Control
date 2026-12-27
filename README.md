@@ -17,7 +17,7 @@ Follows your system light or dark theme on GNOME, KDE, Cinnamon, XFCE, and Wayla
 
 ## Hardware
 
-Tested on an **Acer Aspire 7 (A715-79G)**. Other Clevo, Uniwill, TUXEDO, Sager, and XMG laptops using the standard EC registers (`0x62`/`0x66`, duty `0xCE`/`0xCF`, RPM `0xD0`-`0xD3`) should also work.
+Tested on an **Acer Aspire 7 (A715-79G)** running Ubuntu 26.10. Other Clevo, Uniwill, TUXEDO, Sager, and XMG laptops using the standard EC registers (`0x62`/`0x66`, duty `0xCE`/`0xCF`, RPM `0xD0`-`0xD3`) should also work.
 
 ## Install
 
