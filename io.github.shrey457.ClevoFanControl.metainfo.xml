@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.shrey457.ClevoFanControl</id>
+  <name>Fan Control</name>
+  <summary>Monitor temperatures and control dual fan speeds on Clevo and Acer laptops</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <developer id="io.github.shrey457">
+    <name>Shreyash</name>
+  </developer>
+
+  <description>
+    <p>
+      Lightweight native C and GTK4 thermal and Embedded Controller (EC) fan utility
+      for Clevo, Acer, Tuxedo, and OEM laptops on Linux.
+    </p>
+    <ul>
+      <li>Live CPU/GPU temperature and dual-fan arc gauges with 60-second trend chart</li>
+      <li>4 modes: Automatic, Maximum, Quiet (Zero RPM), and Custom manual sliders</li>
+      <li>Visual curve editor with Silent, Balanced, and Aggressive presets</li>
+      <li>Adapts to light and dark themes across GNOME, KDE Plasma, Cinnamon, XFCE, and Wayland compositors</li>
+      <li>Fast CLI with JSON output for Waybar, Polybar, and scripting</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.shrey457.ClevoFanControl.desktop</launchable>
+  <icon type="stock">io.github.shrey457.ClevoFanControl</icon>
+
+  <url type="homepage">https://github.com/shrey457/Clevo-Fan-Control</url>
+  <url type="bugtracker">https://github.com/shrey457/Clevo-Fan-Control/issues</url>
+
+  <categories>
+    <category>System</category>
+    <category>HardwareSettings</category>
+    <category>Settings</category>
+  </categories>
+
+  <releases>
+    <release version="2.0.0" date="2026-12-27">
+      <description>
+        <p>Rewrote GUI in pure C and GTK4 (zero Python/PyQt), added Adwaita-inspired fan icon, AppStream metadata, Wayland dock icon fix, and clean uninstallation.</p>
+      </description>
+    </release>
+  </releases>
+
+  <content_rating type="oars-1.1" />
+</component>

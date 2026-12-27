@@ -1,14 +1,27 @@
 post_install() {
-    setcap cap_sys_rawio+ep /usr/bin/fan-control 2>/dev/null || true
-    update-desktop-database -q /usr/share/applications 2>/dev/null || true
-    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+  rm -f /usr/share/applications/fan-control.desktop \
+        /usr/share/icons/hicolor/*/apps/fan-control.png \
+        /usr/share/icons/hicolor/*/apps/fan-control-tray.png
+  setcap cap_sys_rawio+ep /usr/bin/fan-control >/dev/null 2>&1 || true
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+  update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
 }
 
 post_upgrade() {
-    post_install
+  post_install "$1"
+}
+
+pre_remove() {
+  pkill -x fan-gui >/dev/null 2>&1 || true
+  if [ -x /usr/bin/fan-control ]; then
+    /usr/bin/fan-control reset >/dev/null 2>&1 || true
+  fi
+  if command -v systemctl >/dev/null 2>&1 && [ -f /etc/systemd/system/fan-control.service ]; then
+    systemctl disable --now fan-control.service >/dev/null 2>&1 || true
+  fi
 }
 
 post_remove() {
-    update-desktop-database -q /usr/share/applications 2>/dev/null || true
-    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+  update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
 }

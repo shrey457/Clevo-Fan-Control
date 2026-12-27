@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    remove|purge|0)
+        # Close running GUI if open
+        pkill -x fan-gui >/dev/null 2>&1 || true
+
+        # Restore fans to EC firmware auto control before removing binary
+        if [ -x /usr/bin/fan-control ]; then
+            /usr/bin/fan-control reset >/dev/null 2>&1 || true
+        elif [ -x /usr/local/bin/fan-control ]; then
+            /usr/local/bin/fan-control reset >/dev/null 2>&1 || true
+        fi
+
+        # Clean legacy systemd service if user enabled it
+        if command -v systemctl >/dev/null 2>&1 && [ -f /etc/systemd/system/fan-control.service ]; then
+            systemctl disable --now fan-control.service >/dev/null 2>&1 || true
+        fi
+    ;;
+esac
+
+exit 0

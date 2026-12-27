@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Fan Control
+GenericName=Thermal & Fan Control
+Comment=Control CPU and GPU fan speeds, curves, and temperatures
+Exec=fan-gui
+Icon=io.github.shrey457.ClevoFanControl
+Terminal=false
+Type=Application
+Categories=System;HardwareSettings;Settings;
+Keywords=clevo;acer;tuxedo;fan;thermal;temperature;cooling;
+StartupNotify=true
+StartupWMClass=io.github.shrey457.ClevoFanControl

@@ -1,20 +1,21 @@
 #!/bin/sh
 set -e
 
-# Set raw I/O capability on fan-control binary for passwordless execution
+# Remove legacy desktop/icon files from older Python versions
+rm -f /usr/share/applications/fan-control.desktop \
+      /usr/share/icons/hicolor/*/apps/fan-control.png \
+      /usr/share/icons/hicolor/*/apps/fan-control-tray.png
+
+# Grant raw EC I/O capability ONLY to the tiny fan-control CLI binary
 if [ -x /usr/bin/fan-control ]; then
-    setcap cap_sys_rawio+ep /usr/bin/fan-control 2>/dev/null || true
+    setcap cap_sys_rawio+ep /usr/bin/fan-control >/dev/null 2>&1 || true
 fi
 if [ -x /usr/local/bin/fan-control ]; then
-    setcap cap_sys_rawio+ep /usr/local/bin/fan-control 2>/dev/null || true
+    setcap cap_sys_rawio+ep /usr/local/bin/fan-control >/dev/null 2>&1 || true
 fi
 
-# Update desktop and icon databases
-if command -v update-desktop-database >/dev/null 2>&1; then
-    update-desktop-database -q /usr/share/applications || true
-fi
-if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
-fi
+# Refresh desktop and icon caches
+gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
 
 exit 0

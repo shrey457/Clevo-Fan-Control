@@ -529,12 +529,39 @@ static int cpu_temp(void) {
     return (t > 0 && t < 125) ? t : 0;
 }
 
+static int is_nvidia_dgpu_suspended(void) {
+    for (int i = 0; i < 4; i++) {
+        char vp[64], sp[64], buf[32] = {0};
+        snprintf(vp, sizeof(vp), "/sys/class/drm/card%d/device/vendor", i);
+        int fd = open(vp, O_RDONLY | O_CLOEXEC);
+        if (fd < 0) continue;
+        ssize_t n = read(fd, buf, sizeof(buf) - 1);
+        close(fd);
+        if (n <= 0 || !strstr(buf, "0x10de")) continue;
+
+        memset(buf, 0, sizeof(buf));
+        snprintf(sp, sizeof(sp), "/sys/class/drm/card%d/device/power/runtime_status", i);
+        fd = open(sp, O_RDONLY | O_CLOEXEC);
+        if (fd < 0) continue;
+        n = read(fd, buf, sizeof(buf) - 1);
+        close(fd);
+        if (n > 0 && strstr(buf, "suspended")) return 1;
+    }
+    return 0;
+}
+
 static int gpu_temp(void) {
+    /* Prefer EC register first (<0.1ms, never wakes dGPU) */
+    int ec = ec_io_read(EC_REG_GPU_TEMP);
+    if (ec > 10 && ec < 115) return ec;
+
     int t = gpu_temp_sysfs();
     if (t > 0) return t;
-    t = gpu_temp_nvidia_smi();
-    if (t > 0) return t;
-    int ec = ec_io_read(EC_REG_GPU_TEMP);
+
+    if (!is_nvidia_dgpu_suspended()) {
+        t = gpu_temp_nvidia_smi();
+        if (t > 0) return t;
+    }
     return (ec > 0 && ec < 120) ? ec : 0;
 }
 

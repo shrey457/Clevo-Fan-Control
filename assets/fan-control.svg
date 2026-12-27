@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- Exact Adwaita brushed aluminum front bevel (sibling to clevo-keyboard.svg) -->
+    <linearGradient id="front" x1="12" y1="0" x2="116" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5e5c64"/>
+      <stop offset="0.06" stop-color="#c0bfbc"/>
+      <stop offset="0.12" stop-color="#77767b"/>
+      <stop offset="0.88" stop-color="#77767b"/>
+      <stop offset="0.94" stop-color="#deddda"/>
+      <stop offset="1" stop-color="#5e5c64"/>
+    </linearGradient>
+
+    <!-- Cool Adwaita airflow accent ring (Blue -> Cyan-Green) -->
+    <linearGradient id="airflow" x1="20" y1="22" x2="108" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3584e4"/>
+      <stop offset="0.52" stop-color="#2ec27e"/>
+      <stop offset="1" stop-color="#3584e4"/>
+    </linearGradient>
+
+    <!-- Subtle top sheen on aluminum housing -->
+    <linearGradient id="topPlate" x1="0" y1="14" x2="0" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b0afac"/>
+      <stop offset="1" stop-color="#9a9996"/>
+    </linearGradient>
+
+    <!-- Recessed chamber shadow -->
+    <radialGradient id="chamber" cx="64" cy="66" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2d2838"/>
+      <stop offset="0.78" stop-color="#241f31"/>
+      <stop offset="1" stop-color="#191622"/>
+    </radialGradient>
+
+    <!-- Brushed steel center hub -->
+    <linearGradient id="hub" x1="48" y1="50" x2="80" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#deddda"/>
+      <stop offset="0.5" stop-color="#9a9996"/>
+      <stop offset="1" stop-color="#5e5c64"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer aluminum housing extrusion (104x104 nominal, GNOME baseline y=118) -->
+  <rect x="12" y="20" width="104" height="98" rx="16" fill="url(#front)"/>
+
+  <!-- Aluminum top plate -->
+  <rect x="12" y="14" width="104" height="98" rx="16" fill="url(#topPlate)"/>
+
+  <!-- 4 corner chassis mounting screws (authentic laptop fan module detail) -->
+  <g fill="#5e5c64">
+    <circle cx="23" cy="25" r="3"/>
+    <circle cx="105" cy="25" r="3"/>
+    <circle cx="23" cy="101" r="3"/>
+    <circle cx="105" cy="101" r="3"/>
+  </g>
+  <g fill="#241f31">
+    <circle cx="23" cy="25" r="1.5"/>
+    <circle cx="105" cy="25" r="1.5"/>
+    <circle cx="23" cy="101" r="1.5"/>
+    <circle cx="105" cy="101" r="1.5"/>
+  </g>
+
+  <!-- Recessed circular intake shroud -->
+  <circle cx="64" cy="66" r="44" fill="#241f31"/>
+  <!-- Crisp cool airflow ring (sibling to the RGB rim on clevo-keyboard.svg) -->
+  <circle cx="64" cy="66" r="42" fill="url(#airflow)"/>
+  <circle cx="64" cy="66" r="39.5" fill="url(#chamber)"/>
+
+  <!-- 7 swept turbine blades -->
+  <g fill="#3d3846" stroke="#62a0ea" stroke-width="0.9" stroke-opacity="0.45">
+    <path d="M 79.00 66.00 Q 92.72 70.05 100.09 82.07 A 39.5 39.5 0 0 1 88.32 97.13 Q 85.05 85.95 76.72 73.95 Z"/>
+    <path d="M 73.35 77.73 Q 78.74 90.97 73.94 104.23 A 39.5 39.5 0 0 1 54.83 104.42 Q 61.53 94.89 65.72 80.90 Z"/>
+    <path d="M 60.66 80.62 Q 53.66 93.10 40.31 97.61 A 39.5 39.5 0 0 1 28.24 82.78 Q 39.87 82.08 53.42 76.63 Z"/>
+    <path d="M 50.49 72.51 Q 36.37 74.81 24.52 67.18 A 39.5 39.5 0 0 1 28.58 48.51 Q 36.38 57.16 49.09 64.36 Z"/>
+    <path d="M 50.49 59.49 Q 39.88 49.89 38.46 35.87 A 39.5 39.5 0 0 1 55.59 27.40 Q 53.69 38.89 55.99 53.32 Z"/>
+    <path d="M 60.66 51.38 Q 61.56 37.10 71.63 27.24 A 39.5 39.5 0 0 1 88.93 35.36 Q 78.76 41.04 68.92 51.83 Z"/>
+    <path d="M 73.35 54.27 Q 85.07 46.07 99.06 47.80 A 39.5 39.5 0 0 1 103.50 66.39 Q 92.72 61.98 78.15 61.01 Z"/>
+  </g>
+
+  <!-- Center bearing hub -->
+  <circle cx="64" cy="66" r="17" fill="#1b1724"/>
+  <circle cx="64" cy="66" r="15" fill="url(#hub)"/>
+  <circle cx="64" cy="66" r="6.5" fill="#3d3846"/>
+  <circle cx="64" cy="66" r="3" fill="#99c1f1"/>
+</svg>

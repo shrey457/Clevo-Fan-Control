@@ -1,11 +1,15 @@
 #!/bin/sh
 set -e
 
-if command -v update-desktop-database >/dev/null 2>&1; then
-    update-desktop-database -q /usr/share/applications || true
-fi
-if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+rm -f /usr/share/applications/fan-control.desktop \
+      /usr/share/icons/hicolor/*/apps/fan-control.png \
+      /usr/share/icons/hicolor/*/apps/fan-control-tray.png \
+      /usr/lib/libfan-ec.so /usr/lib64/libfan-ec.so 2>/dev/null || true
+
+gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+if command -v ldconfig >/dev/null 2>&1; then
+    ldconfig >/dev/null 2>&1 || true
 fi
 
 exit 0
